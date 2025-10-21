@@ -1,0 +1,45 @@
+{
+  "testname": "name of test",
+  "afl_inst_interpreter_binary": "/path/to/php-afl",
+  "wc_inst_interpreter_binary": "/path/to/php-witcher",
+  "base_url": "http://localhost/DoraBox/",
+  "afl_path": "/afl",
+  "ld_library_path": "/wclibs",
+  "afl_preload": "/wclibs/lib_db_fault_escalator.so",
+  "number_of_refuzzes": 3,
+  "timeout": 7200,
+  "script_skip_list": ["test_5"],
+  "script_random_order": 1,
+  "script_start_index": 10,
+  "script_end_index": 20,
+  "cores": 3,
+
+  "request_crawler": {
+    "usernameSelector": "#loginAccount",
+    "usernameValue": "admin",
+    "passwordSelector": "#loginPassword",
+    "passwordValue": "123456",
+    "submitType": "click",
+    "positiveLoginMessage": "主页",
+    "method": "POST",
+    "form_selector": "form, .appoint-form",
+    "form_submit_selector": "button, input[type=submit]",
+    "ignoreValues": [],
+    "urlUniqueIfValueUnique": []
+  },
+
+  "direct": {
+    "url": "http://localhost/DoraBox/",
+    "postData": "new_login_session_management=1&authProvider=TroubleMaker&authUser=admin&clearPass=123456&languageChoice=1",
+    "getData": "auth=login&site=default",
+    "positiveHeaders": [{"Location": "/interface/main/tabs/main.php"}],
+    "positiveBody": "",
+    "method": "POST",
+    "cgiBinary": "/php/php-cgi-mysqli-wc",
+    "loginSessionCookie": "OpenEMR",
+    "mandatoryGet": "",
+    "extra_authorized_requests": [
+      {"url": "http://localhost:8082/interface/patient_file/summary/demographics.php?set_pid=2"}
+    ]
+  }
+}
